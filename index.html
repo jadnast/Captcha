@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 капч</title>
+<meta name="description" content="Игра: 100 капч, каждая сложнее предыдущей. Докажите, что вы человек.">
+<meta name="theme-color" content="#e6edef">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300838f'/><path d='M8 17l6 6 11-13' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <strong>100 капч</strong>
+  <button type="button" id="open-levels" class="link">Все уровни</button>
+</header>
+
+<main>
+  <div class="title">
+    <p id="num">Уровень 1</p>
+    <h1 id="name">Разминка</h1>
+  </div>
+
+  <section id="widget" class="widget">
+    <button type="button" id="check" class="check"><i></i><span>Я человек</span></button>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 17l6 6 11-13"/></svg>
+    <p id="widget-note"></p>
+  </section>
+
+  <section id="card" class="card" hidden>
+    <div class="ask">
+      <div><p id="ask"></p><h2 id="goal"></h2></div>
+      <span id="pic" aria-hidden="true"></span>
+    </div>
+    <div id="clock" class="clock"><span id="clock-bar"></span><b id="clock-num"></b></div>
+    <div id="stage" class="stage"></div>
+    <div class="foot">
+      <button type="button" id="again" class="icon" aria-label="Другое задание" title="Другое задание">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
+      </button>
+      <span id="pages" class="pages"></span>
+      <span id="msg" class="msg" role="status"></span>
+      <button type="button" id="skip" class="link" hidden>Пропустить</button>
+      <button type="button" id="verify" class="verify">Проверить</button>
+    </div>
+  </section>
+
+  <section id="final" class="card final" hidden>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 17l6 6 11-13"/></svg>
+    <dl>
+      <div><dt>Время</dt><dd id="st-time"></dd></div>
+      <div><dt>Ошибки</dt><dd id="st-fails"></dd></div>
+      <div><dt>Пропущено</dt><dd id="st-skip"></dd></div>
+    </dl>
+    <button type="button" id="share" class="verify">Скопировать результат</button>
+    <button type="button" id="replay" class="link">Начать заново</button>
+  </section>
+
+  <div id="ticks" class="ticks" role="img"></div>
+</main>
+
+<dialog id="levels" aria-labelledby="levels-title">
+  <div class="dlg-head"><h2 id="levels-title">Уровни</h2><button type="button" id="close-levels" class="link">Закрыть</button></div>
+  <div id="list" class="list"></div>
+  <button type="button" id="reset" class="link">Сбросить прогресс</button>
+</dialog>
+
+<noscript>Для игры нужен JavaScript.</noscript>
+<script src="js/types.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
